@@ -1,0 +1,8 @@
+inkline-usb status
+inkline-usb send-keyboard
+keyboard-send --file notes.txt --profile windows --dry-run
+keyboard-send --file notes.txt --profile windows --start-delay 3
+keyboard-send --stdin --profile linux < notes.txt
+keyboard-send --key ctrl+a --key backspace
+keyboard-send --stop
+inkline-usb network

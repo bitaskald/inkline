@@ -1,0 +1,5 @@
+#!/bin/sh
+# Compatibility name for releases before keyboard-send became public.
+set -eu
+BASE=$(CDPATH= cd -- "$(dirname -- "$(readlink -f "$0")")" && pwd)
+exec "$BASE/keyboard-send" "$@"

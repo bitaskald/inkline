@@ -1,0 +1,387 @@
+\selectlanguage{ngerman}
+\Language{de}{Deutsch}{Benutzerhandbuch}
+\firsttopic{Öffnen, schlafen, zurückkehren}
+Inkline führt auf dem reMarkable 2 eine lokale Shell aus. Verwenden Sie ein
+Type Folio oder eine USB-Tastatur, arbeiten Sie direkt auf dem Tablet oder
+verbinden Sie sich über SSH oder Goblin Mosh. Text und Bilder erscheinen in Graustufen.
+
+\begin{notice}
+\key{Opt+RightAlt+T} öffnet Inkline direkt auf dem Tablet.\par
+\key{Ein/Aus-Taste:} drücken und loslassen, um den Ruhezustand zu starten;
+erneut drücken zum Aufwachen. Shells und Editorpuffer bleiben im RAM.
+\end{notice}
+Vor dem Ruhezustand erscheint ein kontrastreicher Schlafbildschirm auf dem
+E-Paper-Display. Nach dem Aufwachen oder einer abgelehnten Suspendierung kehrt das Terminal zurück.
+Der Ruhezustand pausiert das Tablet, ohne Inkline zu beenden oder Einstellungen
+auf Flash zu schreiben. Netzwerkverbindungen müssen sich eventuell neu verbinden.
+Der Tastendruck zum Aufwachen löst keinen erneuten Ruhezustand aus. Nach einem
+Update Inkline einmal schließen und öffnen, damit die neue Tastenbehandlung gilt.
+
+Zurück zu den Notizbüchern: \key{Quit} antippen oder \key{Strg+Umschalt+Q}
+drücken und bestätigen. \code{exit} schließt ein Terminal; das letzte führt
+zurück zu den Notizbüchern. Unten stehen Escape, Akkustand, Quit und Settings.
+\code{clear} entfernt die kurze Starthilfe und das kleine Goblin-Logo.
+
+Belegt eine per Kürzel gestartete App den Bildschirm, führt \key{Opt+RightAlt+T}
+zu Inkline zurück. Im Notfall \key{Opt+RightAlt+Backspace zwei Sekunden halten}.
+Die Wiederherstellung schließt alle Terminals; ungespeicherte Arbeit darin geht
+verloren. Nach einem Neustart erscheint weiterhin die normale Notizbuchoberfläche.
+
+RightAlt bezeichnet die Alt/Opt-Taste rechts neben der Leertaste. Halten Sie diese und die separate Opt-Taste und drücken Sie T, ohne Strg. Super allein bleibt für eigene Tastenkürzel verfügbar.
+
+\ProjectLinks
+
+\topic{Tasten und Terminalplätze}
+Das Type Folio hat eine eigene \key{Opt}-Taste zwischen Ctrl und Alt sowie
+eine \key{rechte Alt/Opt}-Taste. Sie haben unterschiedliche Aufgaben.
+Ctrl heißt hier Strg, Shift heißt Umschalt.
+
+\begin{keytable}
+\key{Tasten} & \key{Aktion} \\ \midrule
+Separate Opt + 1--0 & F1--F10 \\
+Rechte Alt/Opt + 1--9 & Terminalplatz 1--9 wählen \\
+Rechte Alt/Opt + Links / Rechts & Voriger / nächster Platz \\
+Rechte Alt/Opt + Tab & Escape \\
+Rechte Alt/Opt + Auf / Ab & Bild auf / Bild ab \\
+Rechte Alt/Opt + Backspace & Schließen aller Terminals bestätigen \\
+Rechte Alt/Opt + Leertaste & Settings \\
+Linke Alt + Leertaste & Unicode-Tastatur \\
+Rechte Alt/Opt + C / V & Auswahl kopieren / einfügen \\
+\end{keytable}
+
+Strg+Umschalt+B wird unverändert an Terminalprogramme wie Emacs weitergegeben.
+
+Auf dem \key{US-Type-Folio} erzeugt rechte Alt/Opt+\key{0} ein \code{+}.
+Rechte Alt/Opt mit der \key{Minustaste direkt links von Backspace} erzeugt
+\code{=}. Bei ausgeschalteter Eingabemethode liefert Umschalt+6 ein wörtliches
+Zirkumflex: \code{c^2} bleibt \code{c^2}. Es gibt keine Zoom-Tastenkürzel.
+
+USB-Tastaturen behalten ihre üblichen Funktionstasten. Das Kürzel für die
+separate Opt-Taste verwendet Meta, wenn die USB-Tastatur diese Taste bereitstellt.
+
+Es gibt höchstens \key{neun unabhängige Plätze}. Ein leerer Platz öffnet eine
+Shell. Die Anzeige zählt offene Terminals: Sind nur 1 und 9 offen, zeigt Platz 9
+\key{Terminal 2 / 2 · slot 9}. Schließen gibt den Platz frei; die Nummern bleiben stabil.
+
+Jedes Terminal hat Shell, Verzeichnis, laufende Eingabe, sichtbaren Bildschirm
+und Bilder für sich. Der Verlauf ist zur Begrenzung des RAM abgeschaltet.
+Anzeige- und Eingabemethode gelten für alle Plätze.
+
+\topic{Einstellungen und Darstellung}
+Tippen Sie rechts unten auf \key{Settings} oder drücken Sie
+\key{rechte Alt/Opt+Leertaste}; das funktioniert auch bei ausgeblendeter Leiste.
+\key{Linke Alt+Leertaste} öffnet die Unicode-Tastatur.
+Eine gefüllte Auswahl ist aktiv; eine gestrichelte Umrandung zeigt den Tastaturfokus.
+Tab bewegt den Fokus, Pfeile und Enter ändern die Auswahl.
+
+\key{Caps Lock:} Control (Standard) oder Feststelltaste wählen.
+\key{Schriftgröße:} mit zwei Fingern zoomen oder Minus/Plus in Settings nutzen.
+Langsame Bewegungen ändern jeweils einen Pixel, von \key{6 bis 48 Pixeln}.
+
+\key{Text darkness:} 50\% ist die ursprüngliche Darstellung. Höhere Werte
+verdunkeln die Buchstabenränder. \key{Minimum contrast} vergrößert bei ähnlichen
+Farben den Helligkeitsabstand von Vorder- und Hintergrund; Standard ist 35\%.
+
+\begin{choices}
+\key{E-Paper-Modus} & \key{Abwägung} \\ \midrule
+Fast & Kaum Bündelungsverzögerung; Animationswellenform; mehr Geisterbilder \\
+Balanced & UI-Wellenform; Ausgabe über 32 ms bündeln \\
+Crisp (Standard) & Sauberere Graustufen; Inhaltswellenform; langsamer \\
+Mono & Schnelles Schwarzweiß; keine Bildgraustufen \\
+Saver & Über 120 ms bündeln; weniger Aktualisierungen bei Ausgabeschüben \\
+\end{choices}
+
+Nur geänderte Textzeilen werden neu gezeichnet. Das Panel benötigt dennoch Zeit.
+Die Akkuersparnis von Saver wurde nicht gemessen. Updates behalten einen
+ausdrücklich gespeicherten Modus bei.
+
+\begin{notice}
+Alle Einstellungen bleiben im \key{RAM} und werden beim normalen Beenden
+gemeinsam gespeichert. Fingerheben, Schließen von Settings und Ruhezustand
+schreiben nicht auf Flash. Unveränderte Sitzungen schreiben nichts. Absturz,
+erzwungenes Beenden oder Stromausfall können ungespeicherte Änderungen verlieren.
+\end{notice}
+
+Die untere Leiste liest den Akkustand einmal pro Minute aus der nur lesbaren
+Linux-Stromversorgungsschnittstelle. \code{inkline-battery} zeigt Ladestand und
+Ladezustand; \code{inkline-battery --percentage} oder \code{~/inkline battery}
+liefert die kurze Anzeige. Der Installer nutzt sie nur in der farblosen Inkline-Bash-Eingabeaufforderung.
+
+\topic{Wi-Fi}
+Öffnen Sie \key{Settings → Wi-Fi (Seite 4)}, um Netzwerke zu suchen und
+auszuwählen. \key{●} kennzeichnet die Verbindung, \key{◆} ein gespeichertes
+Profil. Suche und Wechsel zu einem gespeicherten Profil bleiben im RAM. Ein
+neues offenes oder WPA-Personal-Netzwerk wird nach erfolgreicher Verbindung
+genau einmal gespeichert. Forget verlangt eine Bestätigung und speichert
+einmal. Enterprise-, WEP- und reine SAE-Netzwerke werden angezeigt, können aber
+noch nicht eingerichtet werden.
+
+Das Passwort wird verdeckt, bleibt im RAM und läuft durch eine private Pipe und
+den nur für root zugänglichen \code{wpa_supplicant}-Socket. Es erscheint weder
+in Argumenten noch in Logs oder der Shell-History.
+\begin{shell}
+inkline-wifi status
+inkline-wifi list
+inkline-wifi pick
+\end{shell}
+\code{pick} zeigt eine nummerierte Auswahl und fragt das Passwort bei Bedarf
+sicher ab. \code{~/inkline wifi} ist ein gleichwertiger Alias.
+
+\topic{Unicode und Eingabemethoden}
+\key{Linke Alt+Leertaste} öffnet die Unicode-Tastatur. Ein Zeichen antippen, um es
+einzufügen; die Tastatur bleibt offen. \key{Done} oder Escape schließt sie.
+
+Die Kategorien umfassen Buchstaben, kombinierende Zeichen, Zahlen, Satzzeichen,
+Mathematik/Währungen, Symbole, Leerraum, Formatzeichen und private Nutzung.
+Vertikal ziehen oder Pfeile, Bild auf/ab, Home/End und das Mausrad verwenden.
+\key{Tab} wechselt die Kategorie, Enter fügt die Auswahl ein.
+
+Ein hexadezimaler Unicode-Wert wie \code{03bb}, gefolgt von Enter, fügt λ ein.
+Backspace bearbeitet den Wert. Der gepunktete Kreis bei kombinierenden Zeichen
+ist nur eine Hilfe; eingefügt wird die Marke allein. Leerraum und Formatzeichen
+haben Beschriftungen. Der Katalog folgt den Unicode-Tabellen von Qt, ohne
+Steuerzeichen, unbelegte Werte, Surrogate und Nichtzeichen. Manche Glyphen
+benötigen zusätzliche Schriften; private Zeichen erfordern eine passende Schrift.
+
+In der Auswahl \key{F2} oder \key{Settings}, dann \key{Input method} wählen:
+\begin{choices}
+Off — direct keyboard & Normale US-Tastatureingabe \\
+Romaji & Japanische Hiragana aus lateinischer Umschrift \\
+Pinyin & Chinesisch über Pinyin \\
+Zhuyin & Chinesisch mit grundlegender Zhuyin-Belegung \\
+Wubi 86 & Chinesische Formcodes \\
+US-International & Häufige lateinische Akzente \\
+\end{choices}
+
+Ein Ergebnis in der Kandidatenleiste wählen. Mit \key{Off — direct keyboard}
+im selben Menü kehren Sie zur normalen US-Eingabe zurück. Die Auswahl gilt
+für alle Terminals und wird beim Beenden gespeichert.
+
+\topic{Berührung, Stift und Zwischenablage}
+\key{Zwei Finger auf/ab:} Es gibt keinen gespeicherten Verlauf, weil dieser zum
+RAM-Sparen abgeschaltet ist. BildAuf/BildAb erreichen weiterhin die laufende App.
+
+\key{Zwei Finger links/rechts:} pro Geste einen Terminalplatz wechseln.
+Vor dem nächsten Wechsel die Finger anheben. Spreizen oder Zusammenziehen
+ändert die Schriftgröße.
+
+\key{Ein Finger:} ziehen, um Text auszuwählen. Rechte Alt/Opt+C kopiert,
+rechte Alt/Opt+V fügt ein. Alle Terminals teilen eine RAM-Zwischenablage mit
+höchstens 128 KiB.
+
+\key{Stift:} Apps mit aktivierten Mausmeldungen erhalten Druck, Bewegung und
+Loslassen als Ereignisse der linken Maustaste, mit dem ausgehandelten Protokoll
+einschließlich SGR. Sonst wählt Ziehen Text aus. \key{Umschalt} erzwingt lokale
+Textauswahl auch in einer App, die Mausmeldungen verwendet.
+
+\key{OSC 52} erlaubt Terminalprogrammen, auch über SSH, diese Zwischenablage
+zu lesen oder zu ersetzen. Sie ist von der Notizbuch-Zwischenablage getrennt.
+Rechte Alt/Opt+X kopiert und erklärt, dass Löschen im Editor erfolgen muss:
+OSC 52 kann keinen Text im Editor entfernen.
+
+\key{Grafik:} Kitty-Übertragungen inline und über gemeinsamen Speicher bleiben
+im RAM. Datei- und temporäre Dateiübertragung sind abgeschaltet. Sixel funktioniert
+bei ausdrücklicher Anforderung, wird aber nicht automatisch angekündigt.
+Kitty-Platzhalter, Animationen und einige Sixel-Modi sind noch unvollständig.
+Eine aufbewahrte Animation wird beim aktuellen Bild eingefroren.
+
+\code{clear} und vollständiges Bildschirmlöschen entfernen sichtbare Bilder
+und Text. Verlässt der Anker eines Bildes den sichtbaren Bildschirm, wird es
+freigegeben. Anzeige und Speicher verwenden acht Graustufen. Inkline versucht
+zuerst verlustfreies JB2: eine Ebene für zweifarbige Bilder, drei Bitebenen für
+die übrigen Bilder. Bei schlechter Kompression folgt IW44. Kitty, Sixel und
+verdeckte Terminalbilder teilen eine anpassbare RAM-Arena. Sie beginnt leer,
+wächst bei verfügbarem RAM und verdrängt bei Druck die ältesten Daten. Es gibt
+keinen Bildcache auf dem Datenträger.
+
+\topic{USB-Tastatur und Schreibmodus}
+Öffnen Sie \key{Settings → USB (Seite 3)}. \key{Network} stellt USB-Ethernet
+wieder her; \key{Send keyboard} macht das Tablet zur Tastatur für einen Computer;
+\key{Receive keyboard} empfängt eine Tastatur über einen OTG-Adapter mit Stromversorgung.
+Type Folio bleibt nutzbar. Installieren Sie zum Senden das Python-Paket der
+Website. Weitere Python-Module sind nicht erforderlich.
+
+Wählen Sie Send keyboard, verbinden Sie USB-C, wählen Sie das Empfängerprofil
+und öffnen Sie \key{Open typewriter}. Ist Send keyboard aktiv, beginnt die
+Live-Ausgabe automatisch. Im Pausezustand zeigt der Editor deutlich
+\key{PAUSED · USB OUTPUT OFF}; die Live-Ausgabe hat eine eigene umrandete Anzeige.
+\key{Escape} oder \key{Stop} hält an und lässt die Tasten los. Verlassen des
+Bildschirms, Terminalwechsel, Fokusverlust, native Apps und Ruhezustand pausieren
+ebenfalls. Nach Wiederverbindung wird nichts automatisch erneut gesendet.
+
+\begin{choices}
+US / ASCII & US-Belegung, Feststelltaste aus. Nicht-ASCII-Text wird abgewiesen. \\
+Mac & Unicode Hex Input als Eingabequelle, Feststelltaste aus. Bis U+FFFF;
+Zeichen zusätzlicher Ebenen werden abgewiesen. \\
+Linux & US-Belegung, Feststelltaste aus. Die Ziel-App muss Ctrl+Shift+U,
+Hexadezimalzahl, Enter unterstützen. Das gilt nicht für jede App. \\
+Windows & WinCompose auf dem PC installieren, Compose auf Right Alt setzen,
+Unicode-Eingabe aktivieren. US-Belegung, Feststelltaste aus. Folge: Compose, u,
+sechs Hexadezimalziffern, Enter. \\
+\end{choices}
+WinCompose: \url{https://wincompose.info/}. Eigene Regeln dürfen diese Folge nicht
+überschreiben. HID hat keinen universellen Unicode-Textkanal; Einrichtung und
+Schriften des Empfängers entscheiden. Testen Sie zunächst einen kurzen Text.
+
+\key{Input method} bietet Off/direktes US, Romaji, Pinyin, Zhuyin, Wubi 86 und
+US-International. Nur bestätigte Zeichen werden gesendet. Ein Wechsel pausiert;
+Start setzt fort. \key{Off} stellt normale US-Eingabe wieder her. \key{Unicode}
+oder linke Alt+Leertaste öffnet die Zeichenauswahl für den USB-Empfänger.
+
+Typewriter ist ein lokaler Editor; sein Dokument bleibt während Inkline im RAM.
+Normales Tippen bearbeitet das Dokument und sendet bei aktivem Live-Modus jedes
+bestätigte Zeichen an den Rechner. Kopieren, Ausschneiden, Einfügen, Auswahl und
+Scrollen wirken im lokalen Editor. \key{Files \& send} lädt und speichert UTF-8
+unter beliebigen Dateinamen, wählt 5--80 Zeichen pro Sekunde, sendet das ganze
+Dokument und kann die Übertragung stoppen. Erst Save oder das normale Beenden
+schreibt das Dokument. Ohne Dateinamen dient beim Beenden die verborgene Datei
+\path{~/.inkline-typewriter-draft} zur Wiederherstellung. \key{Exit typewriter}
+kehrt zu den USB-Einstellungen zurück.
+
+\topic{Dateien senden und Netzwerk wiederherstellen}
+Die Befehle \code{inkline-usb} und \code{keyboard-send} liegen in
+\path{~/.local/bin}. \code{~/inkline usb}, \code{~/inkline type} und
+\code{inkline-type} bleiben kompatible Aliase. Outpost-Werkzeuge bleiben erhalten.
+\UsbExamples
+UTF-8-Dateien haben \key{keine feste Größenobergrenze}. Kleine Leseblöcke vermeiden
+eine vollständige Kopie im RAM und temporäre Dateien. Rückspulbare Dateien werden
+vor dem Senden vollständig geprüft und erneut gelesen; ändern Sie die Quelle
+währenddessen nicht. Pipes werden beim Eintreffen geprüft: Ein später Fehler kann
+auf bereits gesendeten Text folgen. Ein führendes UTF-8-BOM wird entfernt;
+CRLF/CR werden zu Zeilenumbrüchen. Enter und Tab wirken auf die aktive App.
+
+\code{--cps} (Standard 20) oder \code{--delay-ms} legt das Tempo fest; Unicode
+braucht mehr Berichte. \code{--start-delay} lässt Zeit für den Fokuswechsel.
+Dry-run zeigt Berichte ohne USB. Ctrl+C oder \code{--stop} bricht ab und lässt
+Tasten los. Nur ein Sender läuft gleichzeitig. Eine volle interaktive Warteschlange
+pausiert. Prüfen Sie nach Abbruch das Zieldokument vor erneutem Senden.
+Text und Laufzeitdaten schreiben nicht in den Flash-Speicher. Das Profil wird
+beim normalen Beenden mit den übrigen Einstellungen gespeichert.
+
+\key{Network} oder \code{inkline-usb network} stellt Ethernet wieder her.
+Beim Beenden von Inkline, auch nach Absturz oder Notfall-Neustart, wird das
+Netzwerk wiederhergestellt. Der USB-Modus wird nicht als Startvorgabe gespeichert.
+\UsbRecoveryExample
+Der Timer läuft unabhängig von der Shell. Wechseln Sie am Tablet oder über WLAN-SSH,
+nicht über USB-SSH. Bei Fehlschlag wird Ethernet wiederhergestellt, soweit möglich.
+Aktive Satelliten-PPP-Sitzungen und unbekannte Gadgets behalten den Port; das gilt
+auch beim Beenden. Opt+RightAlt+Backspace startet Inkline neu, schließt aber alle
+Terminals und verliert deren ungesicherte Arbeit.
+
+\topic{Programme mit Tastenkürzeln starten}
+Kürzel in einer Inkline-Shell registrieren. Argumente werden wörtlich übergeben;
+für Shellsyntax eine Shell ausdrücklich aufrufen. Kürzelprogramme lesen
+\code{~/.bashrc} über Bash.
+
+Unter Settings → Command shortcuts (Seite 2) lässt sich einer Buchstabentaste ein Befehl zuweisen. Wähle Terminal oder Native e-paper app und dann Save. Remove verlangt eine Bestätigung; Reset draft verwirft Änderungen. T ist gesperrt. Nur Save und bestätigtes Entfernen schreiben auf den Speicher. Das Kommandozeilenwerkzeug verwaltet dieselben Belegungen.
+
+Alle globalen Tastenkürzel verwenden jetzt Opt+RightAlt, auch T und die Wiederherstellung durch Halten von Backspace. Verwende die separate Opt-Taste des Folio, auf USB-Tastaturen Windows/Command (Super). Strg+Alt bleibt für Emacs verfügbar. Beende und öffne Inkline nach dem Update erneut; die Installation erhält offene Terminals.
+
+\begin{shell}
+~/inkline shortcut register e emacs
+~/inkline shortcut register p python3
+~/inkline shortcut list
+~/inkline shortcut deregister p
+\end{shell}
+
+\key{Opt+RightAlt+E} öffnet Emacs auf einem freien Platz.
+\code{~/inkline run PROGRAM ARG...} startet ohne registriertes Kürzel.
+Erneutes Registrieren ersetzt die Belegung; Entfernen lässt laufende Programme
+unberührt. Tasten entsprechen physischen US-Positionen. Satzzeichen in
+Anführungszeichen setzen und für eigene Programme vollständige Pfade verwenden.
+Die Programme müssen installiert sein.
+
+Für eine native Qt/E-Paper-App, die selbst auf den Bildschirm zeichnet:
+\begin{shell}
+~/inkline shortcut register a --epaper /home/root/my-app
+\end{shell}
+Es läuft jeweils eine native App; Inkline und seine Shells pausieren währenddessen.
+Der Starter setzt Qt-Optionen und RAM-Caches, verwirft Protokolle und setzt
+Inkline nach dem Ende fort. Apps sollen Qt-Eingaben ohne exklusiven Tastaturzugriff nutzen.
+
+\begin{notice}
+\key{Opt+RightAlt+T ist fest reserviert.} Registrieren und Entfernen sind gesperrt.
+Es beendet die native App und kehrt zu bestehenden Terminals zurück.
+Für dieses Kürzel Strg nicht halten; die Caps-Lock-Umbelegung gilt nur innerhalb von Inkline.
+\end{notice}
+
+\key{Notfall:} Opt+RightAlt+Backspace zwei Sekunden halten, um die App samt
+Kindprozessen zu stoppen und Inkline neu zu starten. Alle Terminals schließen;
+ungespeicherte Arbeit geht verloren. Root-Apps können die Rettung durch
+exklusiven Eingabezugriff, Dienständerungen oder Ressourcenmangel verhindern.
+Ein Geräteneustart bleibt der letzte Ausweg.
+
+\topic{Installieren, aktualisieren, Handbuch}
+Das Paket ist für \key{reMarkable 2 mit Firmware 3.27} und die vorhandenen
+Qt-6.8-E-Paper-Bibliotheken vorgesehen. Downloads und Prüfsummenverfahren:
+
+\InstallLink
+
+Die Installation prüft Hardware, Firmware, Schriften, Qt-Start, temporäre
+RAM-Verzeichnisse und deaktivierten Swap. Versionen liegen unter
+\path{/home/root/.local/share/inkline}; der Tastaturstarter läuft ab Systemstart.
+Updates erhalten offene Terminals. \key{Inkline schließen und erneut öffnen,
+um die neue Version zu verwenden.} Frühere Versionen bleiben für eine Rückkehr
+erhalten und belegen zusätzlichen Speicherplatz.
+
+Dieses eine PDF enthält alle neun Sprachen und liegt dem Paket bei.
+Die Installation versucht den Import nach \key{My files} über die aktivierte
+USB-Weboberfläche, wenn die Notizbücher laufen. Ein erfolgreicher Import wird
+vermerkt, damit dasselbe Handbuch nicht doppelt importiert wird.
+
+Falls der Import nicht möglich ist: USB anschließen, Inkline beenden und
+\key{USB web interface} in den Speichereinstellungen der Notizbücher aktivieren.
+Dann per SSH ausführen:
+\begin{shell}
+~/inkline manual
+\end{shell}
+Alternativ das PDF herunterladen und über die USB-Browseroberfläche oder die
+reMarkable-App für Computer/Mobilgerät importieren. Der Import verändert die
+Notizbuchdatenbank nie direkt und unterbricht keine Terminals. Das importierte
+Handbuch bleibt nach der Deinstallation in My files.
+
+Per SSH zu den Notizbüchern zurückkehren oder Inkline entfernen:
+\begin{shell}
+~/inkline stop
+~/inkline uninstall
+\end{shell}
+Optionale Software einschließlich der empfohlenen LaTeX-Installation wird
+auf der Website beschrieben.
+
+\topic{Funktionsweise, Speicher und RAM}
+Qt übergibt Tasten an die gemeinsame Zuordnung für Kürzel und Caps Lock.
+libghostty-vt codiert Terminaltasten. Jeder Platz verbindet sein Programm
+mit einem eigenen Pseudoterminal (PTY). Shells erhalten
+\code{HOME=/home/root}; interaktives Bash liest \code{~/.bashrc}.
+
+Ausgabe durchläuft den Terminalparser und Sixel-Decoder. libghostty verwaltet
+Zellen, Cursor, alternative Bildschirme und Kitty-Bilder. Der Renderer hält ein
+Bild mit acht Graustufen und zeichnet geänderte Zeilen neu; das Qt-E-Paper-Backend
+aktualisiert das Panel. Ein eigener evdev-Daemon verarbeitet globale Kürzel
+und die Ein/Aus-Taste; systemd übernimmt Schlafen und Aufwachen.
+
+Pro Terminal sind Kernzuweisungen auf 64 MiB und rohe Kitty-Eingaben auf 16 MiB
+je Bildschirm begrenzt. Gerenderte Kitty-Bilder, Sixel und komprimierte verdeckte
+Bildschirme teilen eine anpassbare DjVu-Arena; dekodierte Zeichenpuffer sind temporär.
+Die Arena wächst nach Bedarf und hält 64 MiB System-RAM frei.
+Leere Plätze legen kein Terminal an. Rendering und neun große Apps können den
+verfügbaren RAM weiterhin überschreiten.
+
+Temporäre Bilder, Caches und Sitzungen nutzen RAM. Installierte Software,
+Dokumente, beim Beenden gespeicherte Einstellungen und App-Dateien nutzen
+dauerhaften Speicher. Inkline verhindert keine beliebigen Dateischreibzugriffe.
+
+Das optionale Python-Paket ist unverändertes Python. Für weniger Schreibzugriffe
+durch Caches tragen Sie in \code{~/.bashrc} auf dem Tablet Folgendes ein:
+\begin{shell}
+export PYTHONDONTWRITEBYTECODE=1
+export PIP_NO_CACHE_DIR=1
+\end{shell}
+\code{source ~/.bashrc} ausführen oder eine neue Shell öffnen. Mit
+\code{python3 -m pip install --no-compile PACKAGE} vermeiden Sie die zusätzliche
+Bytecode-Erzeugung bei pip-Installationen. Pythons isolierter Modus ignoriert
+Python-Umgebungsvariablen. Die ausführliche Anleitung steht auf der Website.
+
+Inkline steht unter GPL-3.0-or-later. Pakete enthalten passende Quellarchive
+und Hinweise zu Abhängigkeiten. Testberichte unterscheiden automatische
+Prüfungen von noch zu bestätigendem Verhalten am Gerät.

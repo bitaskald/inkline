@@ -1,0 +1,349 @@
+\selectlanguage{english}\Japanese
+\Language{ja}{日本語}{利用ガイド}
+\firsttopic{起動・スリープ・ノートへの復帰}
+Inkline は reMarkable 2 上でローカルのシェルを動かします。Type Folio または USB
+キーボードを使い、端末上で作業したり、SSH や Goblin Mosh で別のコンピューターに
+接続したりできます。文字と画像は電子ペーパー向けのグレースケールで表示されます。
+
+\begin{notice}
+\key{Opt+RightAlt+T} で本体から Inkline を起動します。\par
+\key{電源ボタン}を押して離すとスリープし、もう一度押すと復帰します。
+開いているシェルやエディターのバッファーは RAM に保持されます。
+\end{notice}
+スリープ前に高コントラストの画面が表示され、電子ペーパー上に残ります。
+復帰後、またはスリープが拒否された場合は、ターミナル表示に戻ります。
+スリープは Inkline を終了せず、設定をフラッシュに保存しません。復帰後はネットワークの
+再接続が必要な場合があります。復帰時のボタン操作では再びスリープしないようにしています。
+更新後は一度 Inkline を終了して開き直すと、新しい電源ボタンの処理が有効になります。
+
+ノートに戻るには \key{Quit} をタップするか \key{Ctrl+Shift+Q} を押し、確認します。
+\code{exit} は現在のターミナルだけを閉じます。最後のターミナルを閉じるとノートに戻ります。
+下部バーには Escape、バッテリー、Quit、Settings があります。
+起動時の短い案内と小さな Goblin ロゴは \code{clear} で消せます。
+
+ショートカットアプリが画面を使用している場合は \key{Opt+RightAlt+T} で戻ります。
+緊急時は \key{Opt+RightAlt+Backspace を2秒間}押し続けます。
+この復旧操作は全ターミナルを閉じるため、セッション内の未保存の作業は失われます。
+本体を再起動すると、通常どおりノート画面が開きます。
+
+RightAlt はスペースバーの右側にある Alt/Opt キーです。独立した Opt キーと一緒に押しながら T を押します。Ctrl は押しません。Super 単独の組み合わせは自分用に使えます。
+
+\ProjectLinks
+
+\topic{キーとターミナルのスロット}
+Type Folio の Ctrl と Alt の間にある独立した \key{Opt} キーと、
+\key{右 Alt/Opt} キーは別の役割を持ちます。
+
+\begin{keytable}
+\key{キー} & \key{動作} \\ \midrule
+独立した Opt + 1--0 & F1--F10 \\
+右 Alt/Opt + 1--9 & スロット1--9を選択 \\
+右 Alt/Opt + Left / Right & 前／次のスロット \\
+右 Alt/Opt + Tab & Escape \\
+右 Alt/Opt + Up / Down & PageUp / PageDown \\
+右 Alt/Opt + Backspace & 全ターミナルの終了を確認 \\
+右 Alt/Opt + Space & Settings \\
+左 Alt + Space & Unicode キーボード \\
+右 Alt/Opt + C / V & 選択範囲をコピー／貼り付け \\
+\end{keytable}
+
+Ctrl+Shift+B は Emacs などのターミナルプログラムへそのまま送られます。
+
+\key{US 配列の Type Folio} では、右 Alt/Opt+\key{0} で \code{+}、
+右 Alt/Opt+\key{Backspace のすぐ左にあるマイナスキー}で \code{=} を入力します。
+入力方式が Off のとき、Shift+6 はそのままキャレットを入力します。
+\code{c^2} は \code{c^2} のままです。文字サイズ変更のキー操作はありません。
+
+USB キーボードの通常のファンクションキーも使えます。独立した Opt の操作は、
+USB キーボードに Meta キーがある場合、その修飾キーを使います。
+
+独立したスロットは最大 \key{9個}です。空のスロットを選ぶとシェルが開きます。
+表示の分母は上限ではなく、現在開いている数です。1と9だけが開いていれば、
+9の表示は \key{Terminal 2 / 2 · slot 9} です。閉じても他のスロット番号は変わりません。
+
+各スロットには専用のシェル、作業ディレクトリー、変換中の入力、現在画面、画像があります。
+RAM を抑えるためスクロールバックは無効です。表示と入力方式の設定は全スロットで共通です。
+
+\topic{設定と画面の調整}
+下部バー右端の \key{Settings} をタップするか、\key{右 Alt/Opt+Space} を押します。
+バーが非表示でも使えます。\key{左 Alt+Space} は Unicode キーボードを開きます。
+塗りつぶされた項目が現在の設定で、破線の枠はキーボードのフォーカスです。
+Tab で移動し、矢印と Enter で変更します。
+
+\key{Caps Lock：} Control（既定）と Caps Lock を切り替えられます。
+\key{文字サイズ：} 2本指でピンチするか、設定のマイナス／プラスを使います。
+ゆっくり動かすと1ピクセルずつ、\key{6～48ピクセル}の範囲で調整できます。
+
+\key{Text darkness：} 50\% が元の描画です。値を上げると文字の縁が濃くなります。
+\key{Minimum contrast} は、アプリが似た色を選んだときに前景と背景の明るさを離します。
+既定値は35\%です。
+
+\begin{choices}
+\key{更新モード} & \key{特徴} \\ \midrule
+Fast & 出力の待ち時間が短い。アニメーション用波形で残像は多め \\
+Balanced & UI 用波形。32 ms 単位で出力をまとめる \\
+Crisp（既定） & きれいな階調。コンテンツ用波形で更新は遅め \\
+Mono & 高速な白黒表示。画像の中間階調は省略 \\
+Saver & 120 ms 単位でまとめ、連続出力の更新回数を減らす \\
+\end{choices}
+
+変更された文字の行だけを再描画しますが、パネル自体の更新時間は残ります。
+Saver の節電効果は未測定です。更新時も、明示的に保存したモードは維持されます。
+
+\begin{notice}
+設定は使用中 \key{RAM} に保持し、Inkline の通常終了時にまとめて保存します。
+指を離す、設定を閉じる、スリープする操作では書き込みません。変更がなければ書き込みはゼロです。
+クラッシュ、強制終了、電源断では未保存の変更が失われる場合があります。
+\end{notice}
+
+下部バーは読み取り専用の Linux 電源インターフェースから1分ごとにバッテリー状態を読みます。
+\code{inkline-battery} は残量と充電状態を表示し、\code{inkline-battery --percentage}
+または \code{~/inkline battery} は Inkline の無色 Bash プロンプト用の短い値を表示します。
+
+\topic{Wi-Fi}
+\key{Settings → Wi-Fi（4 ページ目）}でネットワークを検索して選択します。
+\key{●}は接続中、\key{◆}は保存済みを表します。検索と保存済みネットワークの
+切り替えは RAM 内だけで行われます。新しいオープンまたは WPA Personal
+ネットワークは接続成功後に設定を一度だけ保存します。Forget は確認後に
+一度だけ保存します。Enterprise、WEP、SAE のみのネットワークは表示しますが、
+この版では設定できません。
+
+パスワードは伏せ字で RAM に保持され、専用パイプと root 専用の
+\code{wpa_supplicant} ソケットを通ります。引数、ログ、シェル履歴には残りません。
+\begin{shell}
+inkline-wifi status
+inkline-wifi list
+inkline-wifi pick
+\end{shell}
+\code{pick} は番号で選択し、必要なら安全にパスワードを尋ねます。
+\code{~/inkline wifi} も同じコマンドです。
+
+\topic{Unicode と入力方式}
+\key{左 Alt+Space} で Unicode キーボードを開き、文字をタップして入力します。
+連続入力のため画面は開いたままです。\key{Done} または Escape で閉じます。
+
+文字、結合記号、数字、句読点、数学／通貨、記号、空白、書式制御、私用領域に分類されています。
+上下にドラッグしてスクロールします。矢印、PageUp/PageDown、Home/End、マウスホイールも使えます。
+\key{Tab} で分類を変更し、Enter で選択文字を入力します。
+
+\code{03bb} のような16進の Unicode 値を入力して Enter を押すと λ が入ります。
+Backspace で値を編集します。結合記号の点線の円は見本で、入力されるのは記号だけです。
+空白と書式制御文字にはラベルがあります。文字一覧は Qt の Unicode データに基づき、
+制御文字、未割り当て、サロゲート、非文字を除きます。未搭載のフォントが必要な文字もあります。
+私用領域の表示には対応するフォントが必要です。
+
+\key{F2} または \key{Settings} から \key{Input method} を選びます。
+\begin{choices}
+Off — direct keyboard & 通常の US 配列による直接入力 \\
+Romaji & ローマ字から日本語のひらがなへ \\
+Pinyin & ピンインによる中国語入力 \\
+Zhuyin & 基本的な注音配列による中国語入力 \\
+Wubi 86 & 字形コードによる中国語入力 \\
+US-International & よく使うラテン文字のアクセント \\
+\end{choices}
+
+候補バーで結果を選びます。通常の US 入力に戻すには、同じメニューで
+\key{Off — direct keyboard} を選びます。全ターミナルに適用され、終了時に保存されます。
+
+\topic{タッチ・ペン・クリップボード}
+\key{2本指で上下：} RAM を節約するため履歴を保持しないので、表示する過去の出力はありません。
+PageUp/PageDown は引き続き実行中のアプリへ送られます。
+
+\key{2本指で左右：} 1回のジェスチャーでスロットを1つ切り替えます。
+次の切り替え前に指を離してください。指を広げたり狭めたりすると文字サイズが変わります。
+
+\key{1本指：} ドラッグして文字を選択します。右 Alt/Opt+C でコピー、右 Alt/Opt+V で
+貼り付けます。全ターミナルが最大128 KiB の RAM クリップボードを共有します。
+
+\key{ペン：} マウス報告を有効にしたアプリには、ペンの押下、移動、離す操作を
+左マウスのイベントとして送ります。SGR など、アプリが選んだプロトコルを使います。
+それ以外では文字選択になります。\key{Shift} を押しながら使うと、マウス対応アプリでも
+ローカルの文字選択を優先します。
+
+\key{OSC 52} により、SSH 経由を含むターミナルのプログラムが Inkline の RAM
+クリップボードを読み書きできます。ノートのクリップボードとは別です。
+右 Alt/Opt+X はコピーを行い、削除はエディター内で行うよう案内します。
+OSC 52 にはエディターの文字を削除する機能はありません。
+
+\key{画像：} kitty のインライン／共有メモリー転送は RAM 内で処理します。
+ファイル／一時ファイル転送は無効です。Sixel は明示的に要求すれば使えますが、
+対応機能として自動通知はしません。kitty のプレースホルダー、アニメーション再生、
+一部の sixel モードは未完成です。保持時のアニメーションは現在のフレームで固定します。
+
+\code{clear} と画面全体の消去は、文字と表示中の画像を消します。
+画像のアンカーが現在画面から外れると解放します。表示と保存は8段階のグレーです。
+まず可逆 JB2 を試し、2値画像は1面、その他は3ビット面を使います。圧縮率が悪い場合だけ
+IW44 に切り替えます。kitty、sixel、非表示ターミナル画面は可変のRAMアリーナを共有します。
+空の状態から必要分だけ増え、メモリー圧迫時には古いデータを解放します。ディスクへの画像キャッシュはありません。
+
+\topic{USB キーボードとタイプライター}
+\key{Settings → USB（3 ページ目）}で USB の用途を選びます。
+\key{Network} は USB Ethernet、\key{Send keyboard} は他のコンピューターへの
+キーボード出力、\key{Receive keyboard} は給電可能な OTG アダプター経由の
+有線キーボード入力です。Type Folio はどのモードでも使えます。
+出力にはウェブサイトの Python ユーティリティをインストールしてください。
+追加の Python モジュールは不要です。
+
+Send keyboard を選び、USB-C で接続し、受信側のプロファイルを設定して
+\key{Open typewriter} を開きます。Send keyboard が有効ならライブ送信は自動で始まります。
+一時停止中は \key{PAUSED · USB OUTPUT OFF} が黒地で明確に表示され、送信中は別の表示になります。
+\key{Escape} または \key{Stop} で送信を止め、キーを離します。
+画面を閉じる、別の端末に移る、フォーカスを失う、ネイティブアプリを開く、
+スリープする場合も停止します。再接続後の自動再送はありません。
+
+\begin{choices}
+US / ASCII & US 配列、Caps Lock オフ。ASCII 以外は拒否します。 \\
+Mac & 入力ソースで Unicode Hex Input を選び、Caps Lock をオフにします。
+U+FFFF まで。補助平面の文字は拒否します。 \\
+Linux & US 配列、Caps Lock オフ。受信アプリ／入力方式が Ctrl+Shift+U、
+16 進数、Enter に対応している必要があります。全アプリ共通ではありません。 \\
+Windows & PC に WinCompose を入れ、Compose を Right Alt に設定し、Unicode 入力を
+有効にします。US 配列、Caps Lock オフ。Compose、u、6 桁の 16 進数、Enter を送ります。 \\
+\end{choices}
+WinCompose は \url{https://wincompose.info/} から入手します。
+独自の規則で Unicode シーケンスを上書きしないでください。HID に共通の
+Unicode テキスト送信方式はなく、受信側の設定とフォントが必要です。まず短い文で試します。
+
+\key{Input method} は端末と同じ Off／通常 US、Romaji、Pinyin、Zhuyin、
+Wubi 86、US-International を使います。確定した文字だけを送信します。
+方式の変更後は Start で再開し、通常の US 入力には \key{Off} を選びます。
+\key{Unicode} または左 Alt+Space で開く文字パレットも USB 出力に使えます。
+
+Typewriter はローカル文書を RAM に保持するエディターです。通常の入力は文書を編集し、
+Live が有効なら確定した文字を接続先にも送ります。コピー、切り取り、貼り付け、選択、
+2 本指スクロールはローカル文書に作用します。\key{Files \& send} では拡張子を問わず
+UTF-8 文書を読み書きし、毎秒 5--80 文字で全文を送信または停止できます。
+編集中はストレージへ書きません。Save、または Inkline の正常終了時だけ書き込みます。
+無題文書は終了時に隠し名 \path{~/.inkline-typewriter-draft} で復旧用に保存されます。
+\key{Exit typewriter} で USB 設定へ戻ります。
+
+\topic{ファイル送信とネットワーク復旧}
+コマンド \code{inkline-usb} と \code{keyboard-send} は \path{~/.local/bin}
+に入ります。\code{~/inkline usb}、\code{~/inkline type}、\code{inkline-type}
+は互換エイリアスとして使えます。
+Outpost の既存ツールはそのまま残ります。
+\UsbExamples
+UTF-8 ファイルに\key{固定のサイズ上限はありません}。小さなバッファで読み、文書全体を
+RAM に保存せず、一時ファイルも作りません。巻き戻せるファイルは送信前に全体を検証し、
+再読込します。送信中は元ファイルを変更しないでください。パイプは到着順に検証するため、
+途中のエラーまでに一部が送信済みになることがあります。先頭の UTF-8 BOM は除き、
+CRLF／CR は改行にします。Enter と Tab は受信アプリを操作します。
+
+\code{--cps}（既定 20）または \code{--delay-ms} で速度を指定します。
+Unicode は複数のレポートが必要です。\code{--start-delay} はフォーカス移動の猶予です。
+Dry-run は USB を使わずレポートを表示します。Ctrl+C または \code{--stop} で中止します。
+同時に送信できるのは 1 プロセスです。対話キューが満杯になると停止します。
+再試行前に受信文書を確認してください。本文や一時状態をフラッシュに書きません。
+プロファイルは正常終了時に設定と一緒に保存します。
+
+\key{Network} または \code{inkline-usb network} で Ethernet に戻ります。
+Inkline の終了、クラッシュ、緊急再起動でもネットワークを復旧します。
+USB モードは起動時の設定として保存しません。
+\UsbRecoveryExample
+このタイマーはシェルから独立して動きます。ネットワーク以外への切り替えはタブレットか
+Wi-Fi SSH から行います。USB SSH からは拒否します。失敗時は Ethernet の復旧を試みます。
+使用中の衛星 PPP や未知のガジェットからは USB を奪いません。終了時の復旧も同様です。
+Opt+RightAlt+Backspace の緊急再起動は全端末を閉じ、未保存の作業を失います。
+
+\topic{キーでプログラムを起動する}
+Inkline のシェルで登録します。引数はそのまま渡されるので、シェル構文にはシェルを明示してください。
+起動したプログラムの環境は Bash 経由で \code{~/.bashrc} を読み込みます。
+
+Settings → Command shortcuts（2ページ目）で、文字キーにコマンドを割り当てられます。Terminal または Native e-paper app を選び、Save を押します。Remove は確認後に削除し、Reset draft は編集を取り消します。T は変更できません。ストレージへの書き込みは Save と削除の確認時だけです。コマンドラインツールでも同じ割り当てを管理できます。
+
+すべてのグローバルショートカットは Opt+RightAlt を使います。T と、Backspace を長押しする緊急復旧も同じです。Folio では独立した Opt キー、USB キーボードでは Windows/Command（Super）を使います。通常の Ctrl+Alt は Emacs で使えます。更新後は Inkline を終了して開き直してください。インストールは開いているターミナルを維持します。
+
+\begin{shell}
+~/inkline shortcut register e emacs
+~/inkline shortcut register p python3
+~/inkline shortcut list
+~/inkline shortcut deregister p
+\end{shell}
+
+\key{Opt+RightAlt+E} で空きスロットに Emacs を開きます。
+\code{~/inkline run PROGRAM ARG...} なら登録せずに起動できます。
+再登録は既存の割り当てを置き換え、登録解除は動作中のプログラムには影響しません。
+キーは US 配列の物理位置です。句読点は引用符で囲み、自作プログラムはフルパスを使います。
+プログラムは事前にインストールしてください。
+
+自分で画面を描画する Qt／電子ペーパー用アプリには次を使います。
+\begin{shell}
+~/inkline shortcut register a --epaper /home/root/my-app
+\end{shell}
+ネイティブアプリは同時に1つで、実行中は Inkline とシェルを一時停止します。
+ランチャーは Qt の表示設定と RAM キャッシュを用意し、ログを破棄し、終了後に Inkline を再開します。
+アプリはキーボードを排他的に取得せず、Qt の入力を使ってください。
+
+\begin{notice}
+\key{Opt+RightAlt+T は固定です。} 登録も解除もできません。
+ネイティブアプリを終了して既存のターミナルに戻ります。
+この組み合わせでは Ctrl を押しません。Caps Lock の置き換えは Inkline 内だけに適用されます。
+\end{notice}
+
+\key{緊急時：} Opt+RightAlt+Backspace を2秒間押すと、ショートカットアプリと子プロセスを停止し、
+Inkline を再起動します。全ターミナルが閉じ、未保存の作業は失われます。
+root アプリの入力独占、サービス変更、資源の枯渇により復旧できない場合は、本体を再起動します。
+
+\topic{インストール・更新・マニュアル}
+対象は \key{reMarkable 2、ファームウェア3.27} と標準 Qt 6.8 電子ペーパーライブラリーです。
+最新の配布物とチェックサムの確認方法はこちらです。
+
+\InstallLink
+
+インストーラーは機種、ファームウェア、フォント、Qt 起動、RAM の一時領域、swap の無効化を確認します。
+リリースは \path{/home/root/.local/share/inkline} 以下に置き、キーのランチャーは起動時に有効になります。
+更新は開いているターミナルを維持します。\key{新しい版を使うには終了して開き直してください。}
+旧リリースは切り戻し用に残るため、ストレージを使います。
+
+この1つの PDF に9言語すべてを収録し、配布物に同梱します。
+ノート画面が動作し、USB ウェブインターフェースが有効なら、インストール時に
+\key{My files} への取り込みを試みます。成功した PDF は記録し、同じ版の重複取り込みを避けます。
+
+自動取り込みができない場合は USB を接続し、Inkline を終了し、ノートのストレージ設定で
+\key{USB web interface} を有効にしてから、SSH で実行します。
+\begin{shell}
+~/inkline manual
+\end{shell}
+PDF をダウンロードし、USB のブラウザー画面や reMarkable のデスクトップ／モバイルアプリから
+取り込むこともできます。取り込み処理はノートのデータベースを直接変更せず、
+ターミナルを中断しません。Inkline を削除しても、取り込んだ文書は My files に残ります。
+
+SSH からノートへ戻る、または Inkline を削除するには次を使います。
+\begin{shell}
+~/inkline stop
+~/inkline uninstall
+\end{shell}
+推奨 LaTeX 環境を含む追加ソフトウェアの導入手順はウェブサイトにあります。
+
+\topic{仕組み・ストレージ・RAM}
+Qt がキー入力を共通の変換処理に渡し、ショートカットと Caps Lock の動作を適用します。
+libghostty-vt がターミナル用のキー列を生成し、各スロットの疑似端末（PTY）がプログラムと接続します。
+シェルには \code{HOME=/home/root} を設定し、対話型 Bash は \code{~/.bashrc} を読みます。
+
+出力はターミナルの解析器と sixel デコーダーを通ります。libghostty が文字セル、カーソル、
+代替画面、kitty 画像を管理します。描画器は8段階グレーの画像を保持して変更行だけを描き直し、
+標準 Qt 電子ペーパーバックエンドが画面を更新します。独立した evdev デーモンが全体の
+ショートカットと電源キーを処理し、systemd がスリープと復帰を担当します。
+
+各ターミナルのコア割り当ては64 MiB、未圧縮 kitty 入力は画面ごとに16 MiBが上限です。
+描画済み kitty、sixel、圧縮した非表示画面は可変のDjVuアリーナを共有し、復号バッファーは一時的です。
+アリーナは必要時に増え、システム用に64 MiBを残します。
+空スロットはターミナルを確保しません。描画と大きなアプリ9個がRAMに収まるとは限りません。
+
+一時画像、キャッシュ、セッション状態は RAM を使います。インストール済みソフトウェア、
+保存文書、終了時の設定、アプリが書くファイルは永続ストレージを使います。
+Inkline は一般のプログラムによるファイル書き込みを禁止しません。
+
+追加パッケージの Python は標準版です。キャッシュ書き込みを減らすには、本体の
+\code{~/.bashrc} に次を追加します。
+\begin{shell}
+export PYTHONDONTWRITEBYTECODE=1
+export PIP_NO_CACHE_DIR=1
+\end{shell}
+\code{source ~/.bashrc} を実行するか、新しいシェルを開きます。
+pip のインストール時コンパイルも避けるには
+\code{python3 -m pip install --no-compile PACKAGE} を使います。
+Python の分離モードは Python 環境変数を無視します。詳細はウェブの Python ガイドにあります。
+
+Inkline は GPL-3.0-or-later です。配布物には対応するソースと依存ソフトウェアの表記を含みます。
+テスト記録では自動検証と、実機での確認が必要な動作を区別しています。
